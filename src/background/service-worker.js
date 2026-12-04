@@ -10,13 +10,17 @@
  *      closes/navigates away from the manager tab.
  */
 
-importScripts(
-  '/src/shared/constants.js',
-  '/src/shared/url-parser.js',
-  '/src/shared/settings.js',
-  '/src/background/cancel-page-script.js',
-  '/src/background/cancellation-runner.js'
-);
+// Load shared modules when running inside a Chromium MV3 service worker.
+// Firefox MV3 loads these files via `background.scripts` in manifest.json.
+if (typeof importScripts === 'function') {
+  importScripts(
+    '/src/shared/constants.js',
+    '/src/shared/url-parser.js',
+    '/src/shared/settings.js',
+    '/src/background/cancel-page-script.js',
+    '/src/background/cancellation-runner.js'
+  );
+}
 
 (function initServiceWorker() {
   'use strict';

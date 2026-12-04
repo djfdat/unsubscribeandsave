@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Unsubscribe & Save",
   "version": "1.0.0",
-  "description": "Bulk unsubscribe from Amazon Subscribe & Save items with item selection, throttled background cancellation, live progress, and configurable settings.",
+  "description": "Bulk unsubscribe from Amazon Subscribe & Save items with item selection, throttled background cancellation, and live progress.",
   "icons": {
     "16": "assets/icons/icon16.png",
     "32": "assets/icons/icon32.png",
@@ -21,7 +21,6 @@
   },
   "permissions": [
     "storage",
-    "tabs",
     "scripting"
   ],
   "host_permissions": [
