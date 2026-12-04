@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unsubscribe &amp; Save</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="popup-header">
+      <img src="../../assets/icons/icon128.png" alt="" width="28" height="28" class="popup-icon">
+      <div>
+        <h1>Unsubscribe &amp; Save</h1>
+        <p class="popup-subtitle">Amazon Subscribe &amp; Save helper</p>
+      </div>
+    </header>
+
+    <section class="summary" aria-label="Current Settings">
+      <div class="summary-row">
+        <span>Auto-select all</span>
+        <strong id="summary-autoselect">—</strong>
+      </div>
+      <div class="summary-row">
+        <span>Pre-cancel wait</span>
+        <strong id="summary-precancel">—</strong>
+      </div>
+      <div class="summary-row">
+        <span>Between-items wait</span>
+        <strong id="summary-postcancel">—</strong>
+      </div>
+    </section>
+
+    <div class="popup-actions">
+      <button type="button" id="open-manager-btn" class="btn btn-primary">
+        Open Subscribe &amp; Save
+      </button>
+      <button type="button" id="open-settings-btn" class="btn btn-secondary">
+        Extension Settings
+      </button>
+    </div>
+  </div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

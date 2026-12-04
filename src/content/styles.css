@@ -1,0 +1,276 @@
+/*
+ * Scoped styles for the Unsubscribe & Save toolbar, item selection overlays,
+ * and live progress bar injected on Amazon's Subscribe & Save page.
+ * All classes use the `uas-` prefix to prevent collisions with Amazon AUI CSS.
+ */
+
+.uas-toolbar {
+  box-sizing: border-box;
+  margin: 0 0 16px 0;
+  padding: 12px 16px;
+  border: 1px solid #d5d9d9;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 17, 17, 0.08);
+  font-family: "Amazon Ember", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #0f1111;
+}
+
+.uas-toolbar *,
+.uas-toolbar *::before,
+.uas-toolbar *::after {
+  box-sizing: border-box;
+}
+
+.uas-toolbar [hidden] {
+  display: none !important;
+}
+
+.uas-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.uas-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.uas-right-group {
+  display: flex;
+  align-items: center;
+}
+
+/* Buttons: fixed min-height and line-height keep the leftmost toggle button
+   anchored directly under the user's cursor when switching Bulk Unsubscribe <-> Cancel. */
+.uas-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.uas-btn:focus-visible {
+  outline: 2px solid #007185;
+  outline-offset: 2px;
+}
+
+.uas-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.uas-btn-primary {
+  background-color: #ffd814;
+  border-color: #fcd200;
+  color: #0f1111;
+}
+
+.uas-btn-primary:hover:not(:disabled) {
+  background-color: #f7ca00;
+  border-color: #f2c200;
+}
+
+.uas-btn-secondary {
+  background-color: #ffffff;
+  border-color: #d5d9d9;
+  color: #0f1111;
+}
+
+.uas-btn-secondary:hover:not(:disabled) {
+  background-color: #f7fafa;
+  border-color: #adb1b8;
+}
+
+.uas-btn-danger {
+  background-color: #cc0c39;
+  border-color: #b10a31;
+  color: #ffffff;
+}
+
+.uas-btn-danger:hover:not(:disabled) {
+  background-color: #a8092e;
+  border-color: #930828;
+}
+
+.uas-btn-danger-outline {
+  background-color: #fff5f7;
+  border-color: #cc0c39;
+  color: #a8092e;
+}
+
+.uas-btn-danger-outline:hover:not(:disabled) {
+  background-color: #ffe3e8;
+}
+
+.uas-btn-link {
+  background: transparent;
+  border-color: transparent;
+  color: #007185;
+  padding: 6px 8px;
+  font-weight: 500;
+}
+
+.uas-btn-link:hover:not(:disabled) {
+  color: #c7511f;
+  text-decoration: underline;
+}
+
+.uas-selection-count {
+  margin-left: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #565959;
+}
+
+/* Inline notices */
+.uas-notice {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.uas-notice-info {
+  background-color: #f0f8ff;
+  border: 1px solid #b6d4fe;
+  color: #084298;
+}
+
+.uas-notice-error {
+  background-color: #fff5f5;
+  border: 1px solid #f5c2c7;
+  color: #842029;
+}
+
+/* Live Progress Panel */
+.uas-progress-panel {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e7e7e7;
+}
+
+.uas-progress-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.uas-progress-status {
+  font-weight: 500;
+  color: #0f1111;
+}
+
+.uas-progress-metrics {
+  font-weight: 600;
+  color: #565959;
+  font-variant-numeric: tabular-nums;
+}
+
+.uas-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background-color: #eaeded;
+  overflow: hidden;
+}
+
+.uas-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background-color: #0d9488;
+  transition: width 0.25s ease, background-color 0.2s ease;
+}
+
+.uas-progress-fill-done {
+  background-color: #067d62;
+}
+
+.uas-progress-fill-cancelled {
+  background-color: #c7511f;
+}
+
+/* Selectable subscription item card highlights & checkbox badge */
+.uas-selectable-item {
+  position: relative !important;
+  cursor: pointer;
+  border-radius: 8px;
+  outline: 2px dashed #adb1b8;
+  outline-offset: -2px;
+  transition: outline-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.uas-selectable-item:hover {
+  outline-color: #059669;
+}
+
+.uas-selectable-item.uas-item-selected {
+  outline: 2px solid #cc0c39;
+  outline-offset: -2px;
+  background-color: rgba(204, 12, 57, 0.04);
+  box-shadow: 0 0 0 3px rgba(204, 12, 57, 0.12);
+}
+
+.uas-selectable-item.uas-item-locked {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.uas-item-selector {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #d5d9d9;
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 1px 4px rgba(15, 17, 17, 0.16);
+  font-size: 12px;
+  font-weight: 600;
+  color: #0f1111;
+  cursor: pointer;
+  user-select: none;
+}
+
+.uas-item-selected .uas-item-selector {
+  border-color: #cc0c39;
+  background-color: #fff5f7;
+  color: #a8092e;
+}
+
+.uas-item-checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #cc0c39;
+  cursor: pointer;
+}
+
+.uas-item-locked .uas-item-selector,
+.uas-item-locked .uas-item-checkbox {
+  cursor: not-allowed;
+}

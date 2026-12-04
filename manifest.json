@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Unsubscribe & Save",
+  "version": "1.0.0",
+  "description": "Bulk unsubscribe from Amazon Subscribe & Save items with item selection, throttled background cancellation, live progress, and configurable settings.",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Unsubscribe & Save",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://amazon.com/*",
+    "https://*.amazon.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://amazon.com/gp/subscribe-and-save/manager/viewsubscriptions*",
+        "https://*.amazon.com/gp/subscribe-and-save/manager/viewsubscriptions*"
+      ],
+      "css": [
+        "src/content/styles.css"
+      ],
+      "js": [
+        "src/shared/constants.js",
+        "src/shared/url-parser.js",
+        "src/shared/settings.js",
+        "src/content/subscription-scanner.js",
+        "src/content/toolbar-ui.js",
+        "src/content/manager-page.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  }
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unsubscribe &amp; Save — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <img src="../../assets/icons/icon128.png" alt="" class="logo" width="40" height="40">
+      <div>
+        <h1>Unsubscribe &amp; Save Settings</h1>
+        <p class="subtitle">
+          Configure selection defaults, throttling delays, and background tab behavior for Amazon Subscribe &amp; Save.
+        </p>
+      </div>
+    </header>
+
+    <form id="settings-form" novalidate>
+      <!-- Section 1: Selection Defaults -->
+      <section class="card">
+        <h2>Selection Defaults</h2>
+        <div class="toggle-row setting-item" data-setting-item="autoSelectAll">
+          <div class="field-copy">
+            <div class="field-header">
+              <label for="autoSelectAll" class="field-label">Auto-select all items</label>
+              <div class="field-item-actions" data-item-actions="autoSelectAll"></div>
+            </div>
+            <p class="field-help">
+              When enabled, all discovered Subscribe &amp; Save items are selected automatically when you click <strong>Bulk Unsubscribe</strong>.
+            </p>
+          </div>
+          <input type="checkbox" id="autoSelectAll" name="autoSelectAll" class="toggle-input">
+        </div>
+      </section>
+
+      <!-- Section 2: Throttling & Delays -->
+      <section class="card">
+        <h2>Throttling &amp; Delays</h2>
+        <p class="section-intro">
+          Subscriptions are cancelled one at a time in a background tab. Each step waits a random duration inside the min/max range you set below.
+        </p>
+
+        <div class="range-group setting-item" data-setting-item="preCancelDelay">
+          <div class="field-copy">
+            <div class="field-header">
+              <span class="field-label">Wait before cancelling item (ms)</span>
+              <div class="field-item-actions" data-item-actions="preCancelDelay"></div>
+            </div>
+            <p class="field-help">
+              Delay after opening the cancel page and waiting for it to load before clicking confirm (default: 1000–2000 ms).
+            </p>
+          </div>
+          <div class="range-inputs">
+            <label class="inline-field">
+              <span>Min</span>
+              <input type="number" id="preCancelDelayMinMs" name="preCancelDelayMinMs" min="0" max="30000" step="100" required>
+            </label>
+            <span class="range-sep">to</span>
+            <label class="inline-field">
+              <span>Max</span>
+              <input type="number" id="preCancelDelayMaxMs" name="preCancelDelayMaxMs" min="0" max="30000" step="100" required>
+            </label>
+          </div>
+        </div>
+
+        <div class="range-group setting-item" data-setting-item="postCancelDelay">
+          <div class="field-copy">
+            <div class="field-header">
+              <span class="field-label">Wait before next item (ms)</span>
+              <div class="field-item-actions" data-item-actions="postCancelDelay"></div>
+            </div>
+            <p class="field-help">
+              Cooldown after cancelling one subscription before opening the next background tab (default: 1000–2000 ms).
+            </p>
+          </div>
+          <div class="range-inputs">
+            <label class="inline-field">
+              <span>Min</span>
+              <input type="number" id="postCancelDelayMinMs" name="postCancelDelayMinMs" min="0" max="30000" step="100" required>
+            </label>
+            <span class="range-sep">to</span>
+            <label class="inline-field">
+              <span>Max</span>
+              <input type="number" id="postCancelDelayMaxMs" name="postCancelDelayMaxMs" min="0" max="30000" step="100" required>
+            </label>
+          </div>
+        </div>
+
+        <div class="single-number-row setting-item" data-setting-item="tabLoadTimeoutMs">
+          <div class="field-copy">
+            <div class="field-header">
+              <label for="tabLoadTimeoutMs" class="field-label">Background tab load timeout (ms)</label>
+              <div class="field-item-actions" data-item-actions="tabLoadTimeoutMs"></div>
+            </div>
+            <p class="field-help">
+              Maximum time to wait for a cancel page to finish loading before attempting cancellation (3000–60000 ms).
+            </p>
+          </div>
+          <input type="number" id="tabLoadTimeoutMs" name="tabLoadTimeoutMs" min="3000" max="60000" step="500" required>
+        </div>
+      </section>
+
+      <!-- Section 3: Completion & Advanced -->
+      <section class="card">
+        <h2>Completion &amp; Advanced</h2>
+
+        <div class="toggle-row setting-item" data-setting-item="closeBackgroundTabs">
+          <div class="field-copy">
+            <div class="field-header">
+              <label for="closeBackgroundTabs" class="field-label">Close background cancel tabs automatically</label>
+              <div class="field-item-actions" data-item-actions="closeBackgroundTabs"></div>
+            </div>
+            <p class="field-help">
+              Closes each temporary background tab after its cancellation step completes.
+            </p>
+          </div>
+          <input type="checkbox" id="closeBackgroundTabs" name="closeBackgroundTabs" class="toggle-input">
+        </div>
+
+        <div class="toggle-row setting-item" data-setting-item="refreshOnFinish">
+          <div class="field-copy">
+            <div class="field-header">
+              <label for="refreshOnFinish" class="field-label">Refresh page when completed or cancelled</label>
+              <div class="field-item-actions" data-item-actions="refreshOnFinish"></div>
+            </div>
+            <p class="field-help">
+              Reloads the Amazon Subscribe &amp; Save page automatically so you immediately see the updated list of active subscriptions.
+            </p>
+          </div>
+          <input type="checkbox" id="refreshOnFinish" name="refreshOnFinish" class="toggle-input">
+        </div>
+
+        <div class="text-field-row setting-item" data-setting-item="customCancelSelector">
+          <div class="field-header">
+            <label for="customCancelSelector" class="field-label">Custom cancel button CSS selector (optional)</label>
+            <div class="field-item-actions" data-item-actions="customCancelSelector"></div>
+          </div>
+          <p class="field-help">
+            Leave blank to use built-in Amazon Subscribe &amp; Save button detection. Provide a CSS selector only if Amazon updates its cancel confirmation page markup.
+          </p>
+          <input
+            type="text"
+            id="customCancelSelector"
+            name="customCancelSelector"
+            placeholder="e.g. #cancelSubscriptionButton or button[data-action='confirm-cancel']"
+            autocomplete="off"
+            spellcheck="false"
+          >
+        </div>
+      </section>
+
+      <footer class="actions">
+        <button type="submit" class="btn btn-primary" id="save-btn" disabled>Save Settings</button>
+        <button type="button" class="btn btn-secondary" id="reset-btn" disabled>Reset All to Defaults</button>
+        <span id="status-message" class="status-message" role="status" aria-live="polite"></span>
+      </footer>
+    </form>
+  </main>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/settings.js"></script>
+  <script src="options-state.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
